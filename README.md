@@ -4,6 +4,17 @@ An Android app for managing your vehicles in one place — fuel tracking, mainte
 
 Built as a final project, CarLog helps drivers keep a clear record of everything related to their car instead of scattering it across notes and receipts.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/expenses.png" width="410" alt="Expenses list and breakdown chart">
+  <img src="docs/screenshots/fuel.png" width="410" alt="Fuel log and consumption chart">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/add-car.png" width="220" alt="Add a new car">
+</p>
+
 ## Features
 
 - **Vehicle management** — add and manage multiple cars, with details fetched from a vehicle data API by license plate
