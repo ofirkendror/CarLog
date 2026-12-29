@@ -1,0 +1,72 @@
+@startuml
+class MainActivity {
+- BottomNavigationView bottomNavigationView
+- FragmentTransaction fragmentTransaction
+- ActivityResultLauncher<String> requestPermissionLauncher
+# void onCreate(Bundle)
+~ void checkPermission()
+}
+
+
+class AddCarFragment {
+~ TextInputEditText etCarNickname
+~ Button btnInsuranceDate
+~ Calendar insuranceCalendar
+~ FirebaseDatabase database
+~ DatabaseReference carsRef
+~ FirebaseAuth mAuth
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onClick(View)
+- void showDatePicker(Calendar,Button)
+- void saveCar()
+- void goToHome()
+}
+
+
+class CarsAdapter {
+- Map<String,String> logoCache
++ View getView(int,View,ViewGroup)
+}
+
+
+class CarsAdapter$VH {
+~ TextView tvCarName
+~ TextView tvCarPlate
+~ ImageView ivCarIcon
+}
+
+class Car {
++ String id
++ String nickname
++ String licensePlate
++ long insuranceDate
++ long testDate
++ String manufacturer
+}
+
+class CarsFragment {
+- List<Car> carsList
+- CarsAdapter adapter
+- DatabaseReference ref
+- FirebaseAuth auth
+- ValueEventListener carsListener
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onViewCreated(View,Bundle)
+- void showEditNameDialog(Car)
+- void updateCarName(Car,String)
+- void showDeleteDialog(Car)
+- void deleteCar(Car)
++ void onStop()
+}
+
+
+
+
+AppCompatActivity <|-- MainActivity
+OnClickListener <|.. AddCarFragment
+Fragment <|-- AddCarFragment
+ArrayAdapter <|-- CarsAdapter
+CarsAdapter +.. CarsAdapter$VH
+Serializable <|.. Car
+Fragment <|-- CarsFragment
+@enduml

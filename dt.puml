@@ -1,0 +1,62 @@
+@startuml
+class Fueling {
++ String id
++ long dateMillis
++ int odometer
++ double liters
++ double price
+}
+
+class ExpensesAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+}
+
+
+class TreatmentsAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+}
+
+
+class Treatment {
++ String id
++ String title
++ long dateMillis
++ double price
+}
+
+class Car {
++ String id
++ String nickname
++ String licensePlate
++ long insuranceDate
++ long testDate
++ String manufacturer
+}
+
+class Expense {
++ String id
++ String title
++ String type
++ long dateMillis
++ double price
+}
+
+class FuelingsAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+- String trim1(double)
+}
+
+
+
+
+Serializable <|.. Fueling
+ArrayAdapter <|-- ExpensesAdapter
+ArrayAdapter <|-- TreatmentsAdapter
+Serializable <|.. Treatment
+Serializable <|.. Car
+Serializable <|.. Expense
+ArrayAdapter <|-- FuelingsAdapter
+@enduml

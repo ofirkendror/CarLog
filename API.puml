@@ -1,0 +1,127 @@
+@startuml
+class CarLogoResolver {
+- {static} String TAG
+- {static} String PREFS
+- {static} String KEY_THUMBS_EXTRACTED_V1
+- {static} Map<String,String> CONTAINS_TO_SLUG
++ {static} File getLogoFileForManufacturer(Context,String)
+- {static} String toSlug(String)
+- {static} String normalize(String)
+- {static} void ensureThumbsExtracted(Context)
+- {static} void deleteDir(File)
+}
+
+
+interface VehicleCallback {
+~ void onSuccess(VehicleInfo)
+~ void onError(String)
+}
+
+class ApiDateUtils {
++ {static} long isoToMillis(String)
+}
+
+class CarLogAlarm {
++ String id
++ String title
++ long eventDateMillis
++ String carId
++ String type
++ long triggerMillis
++ long createdAt
+}
+
+class CarLogNotificationHelper {
++ {static} String CHANNEL_ID
+- {static} String CHANNEL_NAME
+- {static} String CHANNEL_DESC
++ {static} void createChannel(Context)
+}
+
+
+class VehicleInfo {
++ int carNumber
++ String manufacturer
++ String model
++ int year
++ String ownership
++ String color
++ String fuelType
++ String engineModel
++ String lastTestDate
++ String licenseExpiryDate
++ String commercialName
+}
+
+interface ManufacturerCallback {
+~ void onSuccess(String)
+~ void onError(String)
+}
+
+interface VehicleMetaCallback {
+~ void onSuccess(String,String)
+~ void onError(String)
+}
+
+interface YearCallback {
+~ void onSuccess(int)
+~ void onError(String)
+}
+
+class CarLogAlarmReceiver {
++ {static} String CHANNEL_ID
++ {static} String EXTRA_TITLE
++ {static} String EXTRA_NOTIFICATION_ID
++ {static} String EXTRA_TYPE
++ {static} String EXTRA_CAR_ID
++ {static} String EXTRA_ALARM_ID
++ void onReceive(Context,Intent)
+- Intent buildDestinationIntent(Context,String,String,String)
+}
+
+
+class VehicleApiService {
+- {static} String TAG
+- {static} String BASE_URL
+- {static} VehicleApiService instance
+- OkHttpClient client
+- Gson gson
++ {static} VehicleApiService getInstance()
++ void fetchVehicleByNumber(String,VehicleCallback)
+- VehicleInfo parseVehicle(JsonObject)
+- String getString(JsonObject,String)
++ void fetchVehicleYearByNumber(String,YearCallback)
++ void fetchLicenseExpiryAndManufacturerByNumber(String,VehicleMetaCallback)
+}
+
+
+interface LicenseExpiryCallback {
+~ void onSuccess(String)
+~ void onError(String)
+}
+
+class CarLogAlarmManager {
+- {static} String TAG
+- Context appContext
+- DatabaseReference alarmsRef
+- DatabaseReference reminderTimeRef
++ void upsertDayBeforeAlarm(String,String,long,String,String)
++ void deleteAlarm(String)
+- void scheduleLocal(CarLogAlarm)
+- void cancelLocalById(String)
+- int pendingIntentFlags()
+- void getUserReminderTimeMinutes(MinutesConsumer)
+- int mapPreferenceToMinutes(String)
+- long computeDayBeforeTrigger(long,int)
+}
+
+
+interface CarLogAlarmManager$MinutesConsumer {
+~ void accept(int)
+}
+
+
+
+BroadcastReceiver <|-- CarLogAlarmReceiver
+CarLogAlarmManager +.. CarLogAlarmManager$MinutesConsumer
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+class CarActivity {
+- TextView tvCarName
+- TextView tvTestDate
+- MaterialButton btnShowCarDetails
+- BottomNavigationView bottomNav
+- TextView tvTestRemaining
+- LinearLayout cardTest
+- String currentPlate
+- String currentCarId
+- DatabaseReference carRef
+- long currentInsuranceDateMillis
+- String openSection
+# void onCreate(Bundle)
+- void initViews()
+- void loadCarFromFirebase()
+- void showInsuranceDatePicker()
+- String formatDate(long)
+- void setupBottomNavigation()
+- long daysBetween(long)
+- void applyStatus(long,TextView,TextView,LinearLayout)
+- void fetchCarYearFromApi(String)
+# void onNewIntent(Intent)
+- void handleOpenSection(String)
+}
+
+
+class AddCarFragment {
+~ TextInputEditText etCarNickname
+~ Button btnInsuranceDate
+~ Calendar insuranceCalendar
+~ FirebaseDatabase database
+~ DatabaseReference carsRef
+~ FirebaseAuth mAuth
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onClick(View)
+- void showDatePicker(Calendar,Button)
+- void saveCar()
+- void goToHome()
+}
+
+
+class Car {
++ String id
++ String nickname
++ String licensePlate
++ long insuranceDate
++ long testDate
++ String manufacturer
+}
+
+
+
+AppCompatActivity <|-- CarActivity
+OnClickListener <|.. AddCarFragment
+Fragment <|-- AddCarFragment
+Serializable <|.. Car
+@enduml

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_services"
+        android:title="טיפולים"
+        android:icon="@drawable/ic_service" />
+
+    <item
+        android:id="@+id/nav_fuel"
+        android:title="תדלוקים"
+        android:icon="@drawable/ic_fuel" />
+
+    <item
+        android:id="@+id/nav_expenses"
+        android:title="הוצאות"
+        android:icon="@drawable/ic_expenses" />
+
+</menu>

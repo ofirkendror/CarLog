@@ -1,0 +1,458 @@
+@startuml
+interface VehicleCallback {
+~ void onSuccess(VehicleInfo)
+~ void onError(String)
+}
+
+class TreatmentsFragment {
+- {static} String ARG_CAR_ID
+- String carId
+- ListView listTreatments
+- FloatingActionButton fabAddTreatment
+- ArrayList<Treatment> treatmentsList
+- TreatmentsAdapter adapter
+- DatabaseReference treatmentsRef
+- SimpleDateFormat df
++ {static} TreatmentsFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void confirmDelete(Treatment)
+- void deleteTreatment(Treatment)
+- void openAddEditDialog(Treatment)
+- String buildServiceAlarmId(String)
+- String safe(String)
+- double parseDouble(String)
+}
+
+
+class CarActivity {
+- TextView tvCarName
+- TextView tvTestDate
+- MaterialButton btnShowCarDetails
+- BottomNavigationView bottomNav
+- TextView tvTestRemaining
+- LinearLayout cardTest
+- String currentPlate
+- String currentCarId
+- DatabaseReference carRef
+- long currentInsuranceDateMillis
+- String openSection
+# void onCreate(Bundle)
+- void initViews()
+- void loadCarFromFirebase()
+- void showInsuranceDatePicker()
+- String formatDate(long)
+- void setupBottomNavigation()
+- long daysBetween(long)
+- void applyStatus(long,TextView,TextView,LinearLayout)
+- void fetchCarYearFromApi(String)
+# void onNewIntent(Intent)
+- void handleOpenSection(String)
+}
+
+
+class TreatmentsAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+}
+
+
+class LoginActivity {
+~ TextInputEditText etEmail
+~ CheckBox rememberMe
+~ Button loginButton
+- FirebaseAuth mAuth
+~ SharedPreferences sp
+~ SharedPreferences.Editor editor
+# void onCreate(Bundle)
++ void onClick(View)
+# void onStart()
+- void updateUI(FirebaseUser)
+- void loginUser()
+}
+
+
+class Car {
++ String id
++ String nickname
++ String licensePlate
++ long insuranceDate
++ long testDate
++ String manufacturer
+}
+
+interface ManufacturerCallback {
+~ void onSuccess(String)
+~ void onError(String)
+}
+
+class FuelingsAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+- String trim1(double)
+}
+
+
+class MainActivity {
+- BottomNavigationView bottomNavigationView
+- FragmentTransaction fragmentTransaction
+- ActivityResultLauncher<String> requestPermissionLauncher
+# void onCreate(Bundle)
+~ void checkPermission()
+}
+
+
+class ExampleInstrumentedTest {
++ void useAppContext()
+}
+
+class User {
++ String uid
++ String email
++ String username
++ String reminderTime
+}
+
+class ExpensesAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+}
+
+
+interface YearCallback {
+~ void onSuccess(int)
+~ void onError(String)
+}
+
+class ExpensesFragment {
+- {static} String ARG_CAR_ID
+- String carId
+- TextView tvTotalExpenses
+- TextView tvMonthExpenses
+- ListView listExpenses
+- View pieContainer
+- PieChart chartExpensesPie
+- FloatingActionButton fabAddExpense
+- FloatingActionButton fabToggleExpensesView
+- boolean isPieMode
+- MaterialButton btnStartDate
+- long filterStartMillis
+- long filterEndMillis
+- ArrayList<Expense> allItems
+- ArrayList<Expense> items
+- ExpensesAdapter adapter
+- DatabaseReference expensesRef
+- SimpleDateFormat df
+- {static} String[] EXPENSE_TYPES
++ {static} ExpensesFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void applyViewMode(boolean)
+- void pickDate(boolean)
+- void resetDateFilter()
+- void applyDateFilterAndRefresh()
+- void updateSums()
+- void setupPieChart()
+- void updatePieChart()
+- void confirmDelete(Expense)
+- void deleteExpense(Expense)
+- void openAddEditDialog(Expense)
+- String safe(String)
+- double parseDouble(String)
+}
+
+
+class Expense {
++ String id
++ String title
++ String type
++ long dateMillis
++ double price
+}
+
+class CarLogAlarmManager {
+- {static} String TAG
+- Context appContext
+- DatabaseReference alarmsRef
+- DatabaseReference reminderTimeRef
++ void upsertDayBeforeAlarm(String,String,long,String,String)
++ void deleteAlarm(String)
+- void scheduleLocal(CarLogAlarm)
+- void cancelLocalById(String)
+- int pendingIntentFlags()
+- void getUserReminderTimeMinutes(MinutesConsumer)
+- int mapPreferenceToMinutes(String)
+- long computeDayBeforeTrigger(long,int)
+}
+
+
+interface CarLogAlarmManager$MinutesConsumer {
+~ void accept(int)
+}
+
+class CarLogoResolver {
+- {static} String TAG
+- {static} String PREFS
+- {static} String KEY_THUMBS_EXTRACTED_V1
+- {static} Map<String,String> CONTAINS_TO_SLUG
++ {static} File getLogoFileForManufacturer(Context,String)
+- {static} String toSlug(String)
+- {static} String normalize(String)
+- {static} void ensureThumbsExtracted(Context)
+- {static} void deleteDir(File)
+}
+
+
+class ApiDateUtils {
++ {static} long isoToMillis(String)
+}
+
+class Fueling {
++ String id
++ long dateMillis
++ int odometer
++ double liters
++ double price
+}
+
+class CarLogAlarm {
++ String id
++ String title
++ long eventDateMillis
++ String carId
++ String type
++ long triggerMillis
++ long createdAt
+}
+
+class RegisterActivity {
+~ TextInputEditText etEmail
+~ MaterialButton registerButton
+~ FirebaseAuth mAuth
+# void onCreate(Bundle)
+- void register()
+}
+
+
+class CarLogNotificationHelper {
++ {static} String CHANNEL_ID
+- {static} String CHANNEL_NAME
+- {static} String CHANNEL_DESC
++ {static} void createChannel(Context)
+}
+
+
+class VehicleInfo {
++ int carNumber
++ String manufacturer
++ String model
++ int year
++ String ownership
++ String color
++ String fuelType
++ String engineModel
++ String lastTestDate
++ String licenseExpiryDate
++ String commercialName
+}
+
+class CarsAdapter {
+- Map<String,String> logoCache
++ View getView(int,View,ViewGroup)
+}
+
+
+class CarsAdapter$VH {
+~ TextView tvCarName
+~ TextView tvCarPlate
+~ ImageView ivCarIcon
+}
+
+class SettingsFragment {
+~ TextView tvUsername
+~ MaterialButton btnEditProfile
+~ FirebaseAuth mAuth
+~ DatabaseReference userRef
+~ ValueEventListener userListener
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onStart()
++ void onStop()
+- String getReminderTimeText(String)
+- void logout()
+- void goToLogin()
+}
+
+
+class CarsFragment {
+- List<Car> carsList
+- CarsAdapter adapter
+- DatabaseReference ref
+- FirebaseAuth auth
+- ValueEventListener carsListener
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onViewCreated(View,Bundle)
+- void showEditNameDialog(Car)
+- void updateCarName(Car,String)
+- void showDeleteDialog(Car)
+- void deleteCar(Car)
++ void onStop()
+}
+
+
+interface VehicleMetaCallback {
+~ void onSuccess(String,String)
+~ void onError(String)
+}
+
+class ProfileEditActivity {
+~ TextInputEditText etUsername
+~ RadioGroup rgReminderTime
+~ RadioButton rbMorning
+~ Button btnSaveProfile
+~ FirebaseAuth mAuth
+~ DatabaseReference userRef
+# void onCreate(Bundle)
++ void onClick(View)
+- void loadExistingData()
+}
+
+
+class Treatment {
++ String id
++ String title
++ long dateMillis
++ double price
+}
+
+class CarLogAlarmReceiver {
++ {static} String CHANNEL_ID
++ {static} String EXTRA_TITLE
++ {static} String EXTRA_NOTIFICATION_ID
++ {static} String EXTRA_TYPE
++ {static} String EXTRA_CAR_ID
++ {static} String EXTRA_ALARM_ID
++ void onReceive(Context,Intent)
+- Intent buildDestinationIntent(Context,String,String,String)
+}
+
+
+class FuelFragment {
+- {static} String ARG_CAR_ID
+- String carId
+- View chartContainer
+- TextView tvAvgConsumption
+- ListView listFuelings
+- LineChart chartFuel
+- FloatingActionButton fabAddFueling
+- FloatingActionButton fabToggleView
+- MaterialButton btnStartDate
+- MaterialButton btnEndDate
+- ArrayList<Fueling> allItems
+- ArrayList<Fueling> items
+- FuelingsAdapter adapter
+- DatabaseReference fuelingsRef
+- SimpleDateFormat df
+- boolean isChartMode
+- long filterStartMillis
+- long filterEndMillis
++ {static} FuelFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void applyViewMode(boolean)
+- void setupChart()
+- void applyDateFilterAndRefresh()
+- void resetDateFilter()
+- void pickDate(boolean)
+- void updateChart()
+- void updateAverageConsumptionKmPerLiter()
+- void confirmDelete(Fueling)
+- void deleteFueling(Fueling)
+- void openAddEditDialog(Fueling)
+- int parseInt(String)
+- double parseDouble(String)
+}
+
+
+class AddCarFragment {
+~ TextInputEditText etCarNickname
+~ Button btnInsuranceDate
+~ Calendar insuranceCalendar
+~ FirebaseDatabase database
+~ DatabaseReference carsRef
+~ FirebaseAuth mAuth
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onClick(View)
+- void showDatePicker(Calendar,Button)
+- void saveCar()
+- void goToHome()
+}
+
+
+class VehicleApiService {
+- {static} String TAG
+- {static} String BASE_URL
+- {static} VehicleApiService instance
+- OkHttpClient client
+- Gson gson
++ {static} VehicleApiService getInstance()
++ void fetchVehicleByNumber(String,VehicleCallback)
+- VehicleInfo parseVehicle(JsonObject)
+- String getString(JsonObject,String)
++ void fetchVehicleYearByNumber(String,YearCallback)
++ void fetchLicenseExpiryAndManufacturerByNumber(String,VehicleMetaCallback)
+}
+
+
+class CarDetailsFragment {
+- {static} String ARG_PLATE
+- LinearLayout layoutLoading
+- MaterialCardView cardDetails
+- TextView tvError
+- MaterialButton btnRetry
+- TextView tvManufacturer
++ {static} CarDetailsFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onViewCreated(View,Bundle)
+- void load()
+- void showLoading()
+- void showError(String)
+- void showData(VehicleInfo)
+- String emptyToDash(String)
+}
+
+
+interface LicenseExpiryCallback {
+~ void onSuccess(String)
+~ void onError(String)
+}
+
+class ExampleUnitTest {
++ void addition_isCorrect()
+}
+
+
+
+Fragment <|-- TreatmentsFragment
+AppCompatActivity <|-- CarActivity
+ArrayAdapter <|-- TreatmentsAdapter
+OnClickListener <|.. LoginActivity
+AppCompatActivity <|-- LoginActivity
+Serializable <|.. Car
+ArrayAdapter <|-- FuelingsAdapter
+AppCompatActivity <|-- MainActivity
+ArrayAdapter <|-- ExpensesAdapter
+Fragment <|-- ExpensesFragment
+Serializable <|.. Expense
+CarLogAlarmManager +.. CarLogAlarmManager$MinutesConsumer
+Serializable <|.. Fueling
+AppCompatActivity <|-- RegisterActivity
+ArrayAdapter <|-- CarsAdapter
+CarsAdapter +.. CarsAdapter$VH
+Fragment <|-- SettingsFragment
+Fragment <|-- CarsFragment
+OnClickListener <|.. ProfileEditActivity
+AppCompatActivity <|-- ProfileEditActivity
+Serializable <|.. Treatment
+BroadcastReceiver <|-- CarLogAlarmReceiver
+Fragment <|-- FuelFragment
+OnClickListener <|.. AddCarFragment
+Fragment <|-- AddCarFragment
+Fragment <|-- CarDetailsFragment
+@enduml

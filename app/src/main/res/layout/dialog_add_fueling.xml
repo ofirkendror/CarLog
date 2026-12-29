@@ -1,0 +1,43 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <EditText
+            android:id="@+id/etFuelDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="תאריך"
+            android:focusable="false"
+            android:clickable="true" />
+
+        <EditText
+            android:id="@+id/etFuelOdo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="קילומטראז׳ (ק״מ)"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/etFuelLiters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="ליטרים"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/etFuelPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="מחיר(₪) - אופציונלי"
+            android:layout_marginTop="10dp" />
+
+
+    </LinearLayout>
+</ScrollView>

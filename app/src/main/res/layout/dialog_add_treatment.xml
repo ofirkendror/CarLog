@@ -1,0 +1,35 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <EditText
+            android:id="@+id/etTreatmentTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="שם טיפול (חובה)" />
+
+        <EditText
+            android:id="@+id/etTreatmentDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="תאריך"
+            android:focusable="false"
+            android:clickable="true"
+            android:layout_marginTop="10dp" />
+
+        <EditText
+            android:id="@+id/etTreatmentPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="מחיר (₪)"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+</ScrollView>

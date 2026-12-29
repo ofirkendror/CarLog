@@ -1,0 +1,117 @@
+@startuml
+class TreatmentsFragment {
+- {static} String ARG_CAR_ID
+- String carId
+- ListView listTreatments
+- FloatingActionButton fabAddTreatment
+- ArrayList<Treatment> treatmentsList
+- TreatmentsAdapter adapter
+- DatabaseReference treatmentsRef
+- SimpleDateFormat df
++ {static} TreatmentsFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void confirmDelete(Treatment)
+- void deleteTreatment(Treatment)
+- void openAddEditDialog(Treatment)
+- String buildServiceAlarmId(String)
+- String safe(String)
+- double parseDouble(String)
+}
+
+
+class CarActivity {
+- TextView tvCarName
+- TextView tvTestDate
+- MaterialButton btnShowCarDetails
+- BottomNavigationView bottomNav
+- TextView tvTestRemaining
+- LinearLayout cardTest
+- String currentPlate
+- String currentCarId
+- DatabaseReference carRef
+- long currentInsuranceDateMillis
+- String openSection
+# void onCreate(Bundle)
+- void initViews()
+- void loadCarFromFirebase()
+- void showInsuranceDatePicker()
+- String formatDate(long)
+- void setupBottomNavigation()
+- long daysBetween(long)
+- void applyStatus(long,TextView,TextView,LinearLayout)
+- void fetchCarYearFromApi(String)
+# void onNewIntent(Intent)
+- void handleOpenSection(String)
+}
+
+
+class CarDetailsFragment {
+- {static} String ARG_PLATE
+- LinearLayout layoutLoading
+- MaterialCardView cardDetails
+- TextView tvError
+- MaterialButton btnRetry
+- TextView tvManufacturer
++ {static} CarDetailsFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onViewCreated(View,Bundle)
+- void load()
+- void showLoading()
+- void showError(String)
+- void showData(VehicleInfo)
+- String emptyToDash(String)
+}
+
+
+class ExpensesFragment {
+- {static} String ARG_CAR_ID
+- String carId
+- TextView tvTotalExpenses
+- TextView tvMonthExpenses
+- ListView listExpenses
+- View pieContainer
+- PieChart chartExpensesPie
+- FloatingActionButton fabAddExpense
+- FloatingActionButton fabToggleExpensesView
+- boolean isPieMode
+- MaterialButton btnStartDate
+- long filterStartMillis
+- long filterEndMillis
+- ArrayList<Expense> allItems
+- ArrayList<Expense> items
+- ExpensesAdapter adapter
+- DatabaseReference expensesRef
+- SimpleDateFormat df
+- {static} String[] EXPENSE_TYPES
++ {static} ExpensesFragment newInstance(String)
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void applyViewMode(boolean)
+- void pickDate(boolean)
+- void resetDateFilter()
+- void applyDateFilterAndRefresh()
+- void updateSums()
+- void setupPieChart()
+- void updatePieChart()
+- void confirmDelete(Expense)
+- void deleteExpense(Expense)
+- void openAddEditDialog(Expense)
+- String safe(String)
+- double parseDouble(String)
+}
+
+
+class FuelingsAdapter {
+- SimpleDateFormat df
++ View getView(int,View,ViewGroup)
+- String trim1(double)
+}
+
+
+
+
+Fragment <|-- TreatmentsFragment
+AppCompatActivity <|-- CarActivity
+Fragment <|-- CarDetailsFragment
+Fragment <|-- ExpensesFragment
+ArrayAdapter <|-- FuelingsAdapter
+@enduml

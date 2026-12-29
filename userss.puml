@@ -1,0 +1,69 @@
+@startuml
+class ProfileEditActivity {
+~ TextInputEditText etUsername
+~ RadioGroup rgReminderTime
+~ RadioButton rbMorning
+~ Button btnSaveProfile
+~ FirebaseAuth mAuth
+~ DatabaseReference userRef
+# void onCreate(Bundle)
++ void onClick(View)
+- void loadExistingData()
+}
+
+
+class User {
++ String uid
++ String email
++ String username
++ String reminderTime
+}
+
+class RegisterActivity {
+~ TextInputEditText etEmail
+~ MaterialButton registerButton
+~ FirebaseAuth mAuth
+# void onCreate(Bundle)
+- void register()
+}
+
+
+class LoginActivity {
+~ TextInputEditText etEmail
+~ CheckBox rememberMe
+~ Button loginButton
+- FirebaseAuth mAuth
+~ SharedPreferences sp
+~ SharedPreferences.Editor editor
+# void onCreate(Bundle)
++ void onClick(View)
+# void onStart()
+- void updateUI(FirebaseUser)
+- void loginUser()
+}
+
+
+class SettingsFragment {
+~ TextView tvUsername
+~ MaterialButton btnEditProfile
+~ FirebaseAuth mAuth
+~ DatabaseReference userRef
+~ ValueEventListener userListener
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onStart()
++ void onStop()
+- String getReminderTimeText(String)
+- void logout()
+- void goToLogin()
+}
+
+
+
+
+OnClickListener <|.. ProfileEditActivity
+AppCompatActivity <|-- ProfileEditActivity
+AppCompatActivity <|-- RegisterActivity
+OnClickListener <|.. LoginActivity
+AppCompatActivity <|-- LoginActivity
+Fragment <|-- SettingsFragment
+@enduml
